@@ -1,0 +1,27 @@
+{
+  "cgmr/consensus.pt": {
+    "sha256": "7fbbdb1a39aced2b33e6cd49ee288086e890ad204716eefd715a9981daf6b4bb",
+    "method": "CGMR_C",
+    "confidence": 0.2,
+    "supervision": "consensus_full",
+    "selected_epoch": 36
+  },
+  "cgmr/reference.pt": {
+    "sha256": "7bfc6abe1faa9a42a0cd68a8d04fedc2caf4af7295503a5de2c4f5e58f45566e",
+    "method": "CGMR_D",
+    "confidence": 0.4,
+    "supervision": "reference_full"
+  },
+  "flare/unetenh.pth": {
+    "sha256": "7d5eae86bccd6d665b472b065788dea78016bda8859f1c004eb33184b6897a9a",
+    "official_url": "https://drive.google.com/file/d/1U0uP8XoxWc90IPlEGnt2KIe0ATAA2VKl/view"
+  },
+  "flare/priorenh.pth": {
+    "sha256": "e80c3a94de035b156028f44c3b49ec8f1c6ff9513efc5448f96676d7b7464d43",
+    "official_url": "https://drive.google.com/file/d/1h3JD6ZhS_TUaCmBhINqKZ0Pb1ad-FRao/view"
+  },
+  "flare/Prior.ckpt": {
+    "sha256": "7516a0b8e7997c163bffef3fc7c43121439f73b49b91e864beafe7b2abf47088",
+    "official_url": "https://drive.google.com/file/d/14c0A4qRo_lrqa83e-_UpBvu79qEGkK5q/view"
+  }
+}

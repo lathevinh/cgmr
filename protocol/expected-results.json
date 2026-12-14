@@ -1,0 +1,237 @@
+{
+  "units": "FVC/SD302 FRR and rank in percent; differences in percentage points",
+  "fvc": {
+    "test_synthetic": {
+      "identity_none": {
+        "raw": 15.4,
+        "flare_unetenh": 13.78,
+        "flare_priorenh": 19.6,
+        "CGMR_C": 12.86
+      },
+      "blur_full": {
+        "raw": 21.46,
+        "flare_unetenh": 19.42,
+        "flare_priorenh": 23.14,
+        "CGMR_C": 13.99
+      },
+      "dry_full": {
+        "raw": 16.67,
+        "flare_unetenh": 15.47,
+        "flare_priorenh": 23.96,
+        "CGMR_C": 13.86
+      },
+      "wet_full": {
+        "raw": 29.36,
+        "flare_unetenh": 21.52,
+        "flare_priorenh": 21.38,
+        "CGMR_C": 16.36
+      },
+      "background_full": {
+        "raw": 44.31,
+        "flare_unetenh": 35.4,
+        "flare_priorenh": 41.1,
+        "CGMR_C": 31.08
+      },
+      "digits_full": {
+        "raw": 18.5,
+        "flare_unetenh": 15.14,
+        "flare_priorenh": 18.74,
+        "CGMR_C": 13.71
+      },
+      "lines_full": {
+        "raw": 69.92,
+        "flare_unetenh": 30.75,
+        "flare_priorenh": 26.15,
+        "CGMR_C": 16.39
+      },
+      "mixed_full": {
+        "raw": 66.94,
+        "flare_unetenh": 43.55,
+        "flare_priorenh": 39.79,
+        "CGMR_C": 27.69
+      },
+      "all_conditions": {
+        "raw": 35.32,
+        "flare_unetenh": 24.38,
+        "flare_priorenh": 26.73,
+        "CGMR_C": 18.24
+      },
+      "degraded_only": {
+        "raw": 38.16,
+        "flare_unetenh": 25.89,
+        "flare_priorenh": 27.75,
+        "CGMR_C": 19.01
+      }
+    },
+    "test_external": {
+      "identity_none": {
+        "raw": 23.45,
+        "flare_unetenh": 19.33,
+        "flare_priorenh": 21.43,
+        "CGMR_C": 17.58
+      },
+      "blur_full": {
+        "raw": 29.72,
+        "flare_unetenh": 22.78,
+        "flare_priorenh": 22.73,
+        "CGMR_C": 18.33
+      },
+      "dry_full": {
+        "raw": 24.92,
+        "flare_unetenh": 20.35,
+        "flare_priorenh": 22.2,
+        "CGMR_C": 17.1
+      },
+      "wet_full": {
+        "raw": 36.8,
+        "flare_unetenh": 26.11,
+        "flare_priorenh": 24.81,
+        "CGMR_C": 20.71
+      },
+      "background_full": {
+        "raw": 49.64,
+        "flare_unetenh": 35.14,
+        "flare_priorenh": 38.6,
+        "CGMR_C": 35.61
+      },
+      "digits_full": {
+        "raw": 27.58,
+        "flare_unetenh": 20.91,
+        "flare_priorenh": 24.04,
+        "CGMR_C": 18.44
+      },
+      "lines_full": {
+        "raw": 68.03,
+        "flare_unetenh": 31.14,
+        "flare_priorenh": 27.38,
+        "CGMR_C": 19.27
+      },
+      "mixed_full": {
+        "raw": 65.5,
+        "flare_unetenh": 44.49,
+        "flare_priorenh": 39.93,
+        "CGMR_C": 32.96
+      },
+      "all_conditions": {
+        "raw": 40.71,
+        "flare_unetenh": 27.53,
+        "flare_priorenh": 27.64,
+        "CGMR_C": 22.5
+      },
+      "degraded_only": {
+        "raw": 43.17,
+        "flare_unetenh": 28.7,
+        "flare_priorenh": 28.53,
+        "CGMR_C": 23.21
+      }
+    }
+  },
+  "sd302b": [
+    {
+      "method": "raw",
+      "far": 0.0001,
+      "frr_percent": 22.314216151601446,
+      "rank_1_percent": 85.02004008016031,
+      "ci95_low_percent": 18.522434571444833,
+      "ci95_high_percent": 26.13163313631895
+    },
+    {
+      "method": "flare_unetenh",
+      "far": 0.0001,
+      "frr_percent": 24.5085370741483,
+      "rank_1_percent": 85.22044088176352,
+      "ci95_low_percent": 20.328033129648638,
+      "ci95_high_percent": 28.820356374735432
+    },
+    {
+      "method": "flare_priorenh",
+      "far": 0.0001,
+      "frr_percent": 22.08722723224226,
+      "rank_1_percent": 85.22044088176352,
+      "ci95_low_percent": 18.584869396005285,
+      "ci95_high_percent": 25.666024873897324
+    },
+    {
+      "method": "CGMR_C",
+      "far": 0.0001,
+      "frr_percent": 20.411356641855143,
+      "rank_1_percent": 86.07214428857716,
+      "ci95_low_percent": 17.10307323355419,
+      "ci95_high_percent": 23.747028046370605
+    },
+    {
+      "method": "raw",
+      "far": 0.001,
+      "frr_percent": 16.002346284036488,
+      "rank_1_percent": 85.02004008016031,
+      "ci95_low_percent": 13.395522733920986,
+      "ci95_high_percent": 19.058000640152002
+    },
+    {
+      "method": "flare_unetenh",
+      "far": 0.001,
+      "frr_percent": 17.80540914949282,
+      "rank_1_percent": 85.22044088176352,
+      "ci95_low_percent": 14.52684547885178,
+      "ci95_high_percent": 21.23094730257073
+    },
+    {
+      "method": "flare_priorenh",
+      "far": 0.001,
+      "frr_percent": 16.985410452807454,
+      "rank_1_percent": 85.22044088176352,
+      "ci95_low_percent": 13.999172922421707,
+      "ci95_high_percent": 19.980132071242515
+    },
+    {
+      "method": "CGMR_C",
+      "far": 0.001,
+      "frr_percent": 15.641037745594282,
+      "rank_1_percent": 86.07214428857716,
+      "ci95_low_percent": 12.773103622965213,
+      "ci95_high_percent": 18.642574160049275
+    }
+  ],
+  "consensus_ablation": {
+    "test_synthetic": {
+      "all_conditions": {
+        "C": 18.24120922988337,
+        "D": 19.414708802318316,
+        "reduction_pp": 1.173499572434944,
+        "ci95": [
+          -0.2559183711906378,
+          2.516946270020518
+        ]
+      },
+      "degraded_only": {
+        "C": 19.00960259276354,
+        "D": 20.19136336282345,
+        "reduction_pp": 1.1817607700599115,
+        "ci95": [
+          -0.3270282489847402,
+          2.6301961537587504
+        ]
+      }
+    },
+    "test_external": {
+      "all_conditions": {
+        "C": 22.501663412462793,
+        "D": 24.88418043166488,
+        "reduction_pp": 2.382517019202088,
+        "ci95": [
+          1.3734547771200611,
+          3.391067839579445
+        ]
+      },
+      "degraded_only": {
+        "C": 23.20501208521138,
+        "D": 25.762533382426323,
+        "reduction_pp": 2.557521297214943,
+        "ci95": [
+          1.5270871379317952,
+          3.571523407237153
+        ]
+      }
+    }
+  }
+}

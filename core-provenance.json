@@ -1,0 +1,237 @@
+{
+  "data": {
+    "source_sha256": "bdb711dcdd85654f01a01ac2d4341b3a50ecaab5ab62666a30c91f3d84178e3f",
+    "retained_definitions": [
+      "ARCHIVE_BYTES",
+      "ARCHIVE_MD5",
+      "DPI",
+      "EXPECTED",
+      "MANIFEST_FIELDS",
+      "Row",
+      "ZIP_PATTERN",
+      "assign_splits",
+      "audit",
+      "normalize",
+      "prepare",
+      "read_manifest",
+      "verify_splits"
+    ],
+    "retained_definition_bodies_unchanged": true
+  },
+  "pairs": {
+    "source_sha256": "84998b67c8a225ab0588e46c871cf7fea926a9c21607edc3ebdbb582d484f8dc",
+    "retained_definitions": [
+      "PAIR_FIELDS",
+      "freeze_pairs",
+      "make_pairs"
+    ],
+    "retained_definition_bodies_unchanged": true
+  },
+  "nbis": {
+    "source_sha256": "16aa9df5a20302b12d4b470ea441e67a2378a7e917b42e0bfe8ddf847904c8af",
+    "retained_definitions": [
+      "NBIS",
+      "parse_xyt"
+    ],
+    "retained_definition_bodies_unchanged": true
+  },
+  "minutiae_experiment": {
+    "source_sha256": "d1d85fe531ea86d812fe052f455aa4f16b0f5eef71fa10abcf6d22ae8e95613d",
+    "retained_definitions": [
+      "CONDITIONS",
+      "CONFIDENCES",
+      "TrainingSet",
+      "bootstrap_cap",
+      "calibrate_matching_prediction",
+      "case_path",
+      "checked_image",
+      "clean_path",
+      "extract_points",
+      "frr_at_far_cap",
+      "label_path",
+      "load_labels",
+      "matching_validation_condition",
+      "prepare_labels",
+      "receipt",
+      "save_points",
+      "score_templates",
+      "select_matching_confidence",
+      "simulation_conditions",
+      "train",
+      "training_cases",
+      "validation_loss",
+      "validation_samples",
+      "verify_receipt"
+    ],
+    "retained_definition_bodies_unchanged": true
+  },
+  "minutiae_restoration": {
+    "source_sha256": "0821435399f5b726c0781ef063ea69c817376153ef50eb426b5d71783d38cf4b",
+    "retained_definitions": [
+      "Conditioning",
+      "ConvBlock",
+      "MinutiaeUNet",
+      "Points",
+      "STRIDE",
+      "SupervisionVariant",
+      "ablation_supervision",
+      "anchor_input",
+      "angle_distance",
+      "conditioning_input",
+      "correspondences",
+      "decode",
+      "image_points",
+      "missing_points",
+      "nist_points",
+      "prediction_loss",
+      "register_minutiae",
+      "restoration_supervision",
+      "supervision",
+      "trusted_points"
+    ],
+    "retained_definition_bodies_unchanged": true
+  },
+  "flare_degradation": {
+    "source_sha256": "5e9129e0256ced3b7ffd1f4b3b0e6361ea9a59b122bc4885a6fee31575bea5ba",
+    "retained_definitions": [
+      "CONDITIONS",
+      "FLAREDegradation",
+      "MNIST_MD5",
+      "OPERATIONS",
+      "SPECIFICATION",
+      "VERSION"
+    ],
+    "retained_definition_bodies_unchanged": true
+  },
+  "flare_enhancement": {
+    "source_sha256": "9f83c0482aba7b22b4ff2b1daedc57888e6fd28d629e11d0d754de5fea713deb",
+    "retained_definitions": [
+      "FLAREEnhancer",
+      "METHODS",
+      "SOURCE_COMMIT",
+      "WEIGHT_HASHES",
+      "official_network",
+      "postprocess",
+      "preprocess"
+    ],
+    "retained_definition_bodies_unchanged": false,
+    "portability_changes": [
+      "Explicit device argument; default CUDA behavior unchanged."
+    ]
+  },
+  "sd302b": {
+    "source_sha256": "0c7c3ff798075e547a02dc853c7b64ca5775717c381b633ed02103905d74c347",
+    "retained_definitions": [
+      "ARCHIVE_SHA256",
+      "FIELDS",
+      "GROUPS",
+      "TARGET_FARS",
+      "TRACKS",
+      "analyze_endpoints",
+      "benchmark",
+      "build_cohort",
+      "prepare"
+    ],
+    "retained_definition_bodies_unchanged": true
+  },
+  "sd302": {
+    "source_sha256": "ebe3ae027014ee00d6af31a1311afc763c90ef58a73831b77258578373ef68e4",
+    "retained_definitions": [
+      "METHODS",
+      "TRACKS",
+      "analyze",
+      "histogram_metrics",
+      "match"
+    ],
+    "retained_definition_bodies_unchanged": true,
+    "portability_changes": [
+      "METHODS excludes superseded CGMR_A; statistical/matching function bodies unchanged."
+    ]
+  },
+  "minutiae_scaling": {
+    "source_sha256": "b0c13fdc01c2397d8fc59f60db3333908d68465b440821a1aed9041af104e493",
+    "retained_definitions": [
+      "summarize_conditions"
+    ],
+    "retained_definition_bodies_unchanged": true
+  },
+  "evaluation": {
+    "source_sha256": "b556d4d0a31600a7646db380da43adfa01cf0879a75235d821e3247e2ac37d1a",
+    "retained_definitions": [
+      "SCORE_FIELDS",
+      "arrays_by_db"
+    ],
+    "retained_definition_bodies_unchanged": true
+  },
+  "statistics": {
+    "source_sha256": "53815e15106ce4d20514558f57d3885c3b8fa3dcc114124709d2bba55832f9f4",
+    "retained_definitions": [
+      "FAR_TARGETS",
+      "interpolate_frr",
+      "macro_det",
+      "pair_weights"
+    ],
+    "retained_definition_bodies_unchanged": true
+  },
+  "runtime": {
+    "source_sha256": "d3e24b0f3d12ec55fd40f5b2d3f3c5e47f1ab51016eea8bd389d8eb9d98b6e45",
+    "retained_definitions": [
+      "configure",
+      "restore_rng",
+      "rng_state"
+    ],
+    "retained_definition_bodies_unchanged": true
+  },
+  "simulation": {
+    "source_sha256": "6def660331415abbbbfdc6c40805f57006fd105ed3d69c028eaa4c47fc497b17",
+    "retained_definitions": [
+      "Simulation"
+    ],
+    "retained_definition_bodies_unchanged": true
+  },
+  "fingerprint_degradation": {
+    "source_sha256": "ff290c9587f5aa8bdd2777bf3eb32ed9e96901cef892bbba83d7cc5f926d53a8",
+    "retained_definitions": [
+      "FAMILIES",
+      "FloatImage",
+      "SETTINGS",
+      "SIMULATOR_VERSION",
+      "Settings",
+      "case_seed",
+      "crop_pair",
+      "degrade",
+      "foreground",
+      "pil_float",
+      "quantize",
+      "validate_image"
+    ],
+    "retained_definition_bodies_unchanged": true
+  },
+  "integrity": {
+    "source_sha256": "2d5c469a7dcccfb6dc2f7e0dd7c83eb8c487929670405eb16633900118b3032c",
+    "retained_definitions": [
+      "PROVENANCE",
+      "SEED",
+      "file_hash",
+      "publish",
+      "stable_seed",
+      "write_csv",
+      "write_json"
+    ],
+    "retained_definition_bodies_unchanged": true
+  },
+  "checkpoint": {
+    "source_sha256": "1a1c25d7afc796d6616a00d970db78773171710c0762e9ba087f63f43c090d01",
+    "retained_definitions": [
+      "replace_json"
+    ],
+    "retained_definition_bodies_unchanged": true
+  },
+  "guides": {
+    "source_sha256": "8f54f9d1881c9a3ac2111e29bbd1e2e849ba97d873c54e954780c2a18f2d5be8",
+    "retained_definitions": [
+      "state_digest"
+    ],
+    "retained_definition_bodies_unchanged": true
+  }
+}

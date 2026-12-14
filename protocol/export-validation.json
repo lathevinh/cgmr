@@ -1,0 +1,27 @@
+{
+  "all_five_checkpoint_hashes_verified": true,
+  "FVC_manifest_and_all_three_pair_lists_byte_identical": true,
+  "original_C_D_training_input_and_target_parity_cases": 36,
+  "full_FVC_GPU_output_and_XYT_parity_cases": 6,
+  "SD302_raw_FLARE_CGMR_template_parity_cases": 8,
+  "FVC_original_condition_Raw_C_D_bootstrap_draws_identical": 2000,
+  "NBIS_source_build_verified": true,
+  "public_NBIS_hashes": {
+    "mindtct": "b936121efe06961ca72cb438d569c9081c7420ee59561fe6d302f0fd1f85092e",
+    "bozorth3": "3f5e33f31657bd56a6d349a7bd5890a3c31e7abbb937bfff8f0e8bfe2b616b39"
+  },
+  "complete_FVC_and_SD302_preparation_verified": true,
+  "torch_version": "2.5.1+cu124",
+  "numpy_version": "1.26.4",
+  "full_recognition_rerun": false,
+  "fresh_50_epoch_training_rerun": false,
+  "SD302_fresh_BOZORTH3_scores_identical_to_original": 16000,
+  "data_free_tests_passed": 7,
+  "editable_install_and_console_entry_point_verified": true,
+  "public_package_imports_verified": true,
+  "public_Python_sources_compile": true,
+  "SD302_reference_result_verifier_values_checked": 32,
+  "publication_contains_only_five_models_and_no_data": true,
+  "owned_source_whitespace_check_passed": true,
+  "official_FLARE_source_unmodified": true
+}

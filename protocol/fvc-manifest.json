@@ -1,0 +1,8 @@
+{
+  "manifest_sha256": "becc9efb93479391183095774eb5486780af4a6453f2c7488e9fa55f287722dc",
+  "pairs_sha256": {
+    "validation": "d04ffb901fd5802a0bcca937ba5e2b0157599c242892cf530a033ab24b4e30e7",
+    "test_synthetic": "e4feaa805031203a20156ee5ba75bbe963b4ed610f740cd6ca149c4dd6d13ed7",
+    "test_external": "b09b49f1f4e656b37fe0841cf6e28562f2eb4305bb055b06fd1634262a25b726"
+  }
+}

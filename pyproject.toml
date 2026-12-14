@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cgmr-reproduction"
+version = "1.0.0"
+description = "Reproducible CGMR minutiae restoration experiments on FVC and SD302b"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==1.26.4",
+    "Pillow==10.4.0",
+]
+
+[project.scripts]
+cgmr = "cgmr.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cgmr*", "replication*"]

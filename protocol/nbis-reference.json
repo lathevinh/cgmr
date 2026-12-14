@@ -1,0 +1,20 @@
+{
+  "archive_sha256": "0adf8ab0f6b0e4208de50ca00ba21d3d77112ecd66288757ddfed21f6bee92c3",
+  "binaries": {
+    "bozorth3": "e5b017443529533d637126b86373a52feaf5734c049fd67c74e0c8a0c4b5bb22",
+    "mindtct": "69b50907e2aedbff5793678d1c87a749ea8d6378884a9ff98e27c32032f9e7fe"
+  },
+  "build": [
+    "make config",
+    "make it (all libraries completed; unrelated histogen link failed)",
+    "make -C mindtct bins",
+    "make -C bozorth3 bins"
+  ],
+  "compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "configuration": [
+    "--without-X11",
+    "--without-OPENJP2"
+  ],
+  "unused_full_build_failure": "histogen multiple-definition with modern GCC; no source changes or numerical matcher changes",
+  "version": "5.0.0"
+}
