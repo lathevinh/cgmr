@@ -77,6 +77,8 @@ git lfs pull
 
 If a download is interrupted, rerun `git lfs pull`. A tiny pointer file is not
 a checkpoint. Check `git lfs ls-files` and the verification command below.
+Use `git clone` plus Git LFS for the model files; GitHub's **Download ZIP**
+may contain only LFS pointers rather than the checkpoint data.
 Alternatively, obtain the three FLARE files from the official URLs in
 `models/manifest.json`, place them under `models/flare/`, and verify their hashes.
 

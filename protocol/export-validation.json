@@ -23,5 +23,7 @@
   "SD302_reference_result_verifier_values_checked": 32,
   "publication_contains_only_five_models_and_no_data": true,
   "owned_source_whitespace_check_passed": true,
-  "official_FLARE_source_unmodified": true
+  "official_FLARE_source_unmodified": true,
+  "fresh_GitHub_clone_downloaded_all_five_real_models": true,
+  "fresh_GitHub_clone_LFS_integrity_verified": true
 }
