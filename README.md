@@ -11,13 +11,33 @@ comparison using a common NBIS recognizer**:
 | Raw | MINDTCT | MINDTCT on the original image | BOZORTH3 |
 | UNetEnh | Official pretrained FLARE UNetEnh, then MINDTCT | Same gallery | Same BOZORTH3 |
 | PriorEnh | Official pretrained FLARE PriorEnh, then MINDTCT | Same gallery | Same BOZORTH3 |
-| CGMR | Direct minutiae prediction, frozen confidence 0.2 | Same gallery | Same BOZORTH3 |
-| CGMR reference (FVC ablation only) | Direct prediction without consensus filtering, confidence 0.4 | Same gallery | Same BOZORTH3 |
+| CGMR with consensus | Direct minutiae prediction, frozen confidence 0.2 | Same gallery | Same BOZORTH3 |
+| CGMR without consensus (FVC ablation only) | Direct minutiae prediction, frozen confidence 0.4 | Same gallery | Same BOZORTH3 |
 
-The main checkpoint is the paper's **consensus/full-grid model C**, not an
-earlier experimental model. Model D is included only for the matched consensus
-ablation. Both arms use full-grid detection supervision. The SD302b experiment
-uses C, not D. FLARE is used **only for its released enhancement modules**:
+Two CGMR models are provided to **clarify the role of consensus in constructing
+training pseudo-targets**:
+
+- **CGMR with consensus** (`models/cgmr/consensus.pt`) is the main method.
+  MINDTCT first extracts candidate minutiae from the original source image.
+  After registration with other impressions of the same finger, only candidates
+  confirmed by at least two supporting impressions become positive pseudo-targets.
+- **CGMR without consensus** (`models/cgmr/reference.pt`) is the comparison
+  model for the FVC ablation. Instead of consensus-filtered targets, it uses
+  **all minutiae extracted by MINDTCT from the original source image** as
+  positive pseudo-targets, without requiring cross-impression confirmation.
+  These automatic detections replace the filtered target set; they are not
+  expert annotations.
+
+The comparison isolates the effect of **consensus filtering of pseudo-targets**.
+Both models share the architecture, training budget, full-grid detection
+supervision, common source cohort and crop schedule, and the same recognition
+protocol. Their checkpoint and confidence selectors use the same validation
+procedure independently. The common source cohort and crop fallback remain
+consensus-supported in both models so that target filtering is the controlled
+difference; this is not an ablation of source eligibility or crop selection.
+
+The SD302b experiment uses only **CGMR with consensus** for frozen transfer,
+not the without-consensus comparison model. FLARE is used **only for its released enhancement modules**:
 its pose estimation, dense descriptors and score fusion are outside this
 controlled NBIS comparison.
 
@@ -302,7 +322,8 @@ sampling, quantization and seed derivation are preserved in
 
 ## 7. Reproduce FVC recognition and the consensus ablation
 
-Run all paper methods, including the reference CGMR arm:
+Run all paper methods, including both CGMR models to assess the contribution
+of consensus:
 
 ```bash
 python -m cgmr evaluate-fvc \
@@ -315,7 +336,9 @@ python -m cgmr evaluate-fvc \
   --include-reference
 ```
 
-Omit `--include-reference` for just the main four-method comparison.
+`--include-reference` adds **CGMR without consensus**, whose targets are all
+original-image MINDTCT detections, alongside **CGMR with consensus**.
+Omit this flag for just the main four-method comparison.
 Optional `--models /path/to/models` and
 `--flare-source /path/to/FLARE_ENH` override default local paths; model hashes
 are still checked.
@@ -345,8 +368,10 @@ fvc-paper/
 
 `<split>` is `test_synthetic` (internal) or `test_external` (FVC2004).
 `identity_none` is the original-image condition; the remaining names end
-in `_full` (e.g. `background_full`, `mixed_full`). Method IDs are `raw`,
-`flare_unetenh`, `flare_priorenh`, `CGMR_C` and optionally `CGMR_D`.
+in `_full` (e.g. `background_full`, `mixed_full`). Baseline method IDs are `raw`,
+`flare_unetenh` and `flare_priorenh`. The machine-readable identifiers for
+**CGMR with consensus** and **CGMR without consensus** are recorded in
+`models/manifest.json`, together with their checkpoint files and confidences.
 
 ### How the results are calculated
 
@@ -368,7 +393,7 @@ in `_full` (e.g. `background_full`, `mixed_full`). Method IDs are `raw`,
   Intervals are conditional on the trained models, not training-seed variation.
 - A positive `delta_frr_pp` for rows `a,b` means `a` has a **higher FRR** than
   `b`: `100 * (FRR_a - FRR_b)`. For improvement versus CGMR, read `a=baseline`,
-  `b=CGMR_C`.
+  with-consensus CGMR as `b` (use its identifier from `models/manifest.json`).
 
 Expected main CGMR FRR (%) at FAR 0.1%:
 
@@ -385,8 +410,10 @@ Expected main CGMR FRR (%) at FAR 0.1%:
 | 1 original + 7 degraded | **18.24** | **22.50** |
 | 7 degraded | **19.01** | **23.21** |
 
-Consensus ablation: D vs C mean FRR (%) is **19.41 vs 18.24** internally and
-**24.88 vs 22.50** externally. The D-C reduction is 1.17 pp
+For **CGMR without consensus vs CGMR with consensus**, mean FRR (%) is
+**19.41 vs 18.24** internally and **24.88 vs 22.50** externally.
+The reduction from using consensus (without-consensus FRR minus with-consensus
+FRR) is 1.17 pp
 [-0.26, 2.52] internally and 2.38 pp [1.37, 3.39] externally.
 See `protocol/expected-results.json` for unrounded values and baseline results.
 
@@ -444,7 +471,7 @@ python -m cgmr evaluate-sd302 \
 ```
 
 There is **no SD302b training, fine-tuning, confidence selection or synthetic
-degradation**. CGMR uses the frozen FVC-selected checkpoint and confidence 0.2.
+degradation**. CGMR with consensus uses the frozen FVC-selected checkpoint and confidence 0.2.
 The U gallery is extracted once using raw MINDTCT and shared by all methods.
 Each plain query is compared with every U gallery image, including other
 fingers of the same participant as impostors.
@@ -491,7 +518,7 @@ Expected results:
 | Raw + MINDTCT | 85.02 | 22.31 | 16.00 |
 | UNetEnh + MINDTCT | 85.22 | 24.51 | 17.81 |
 | PriorEnh + MINDTCT | 85.22 | 22.09 | 16.99 |
-| CGMR direct minutiae | **86.07** | **20.41** | **15.64** |
+| CGMR with consensus, direct minutiae | **86.07** | **20.41** | **15.64** |
 
 At the primary FAR, Raw-CGMR FRR reduction is 1.90 pp [0.14, 3.62].
 The supplementary Raw-CGMR difference is 0.36 pp [-0.82, 1.68].
@@ -503,6 +530,9 @@ recognition results reported with its different downstream pipeline.
 Pretrained recognition above is the shortest way to check the paper.
 For independent training, use the same FVC preparation and BID/MNIST inputs.
 No labels derived from test identities are needed or generated.
+The first command trains **CGMR with consensus**; the second trains
+**CGMR without consensus**, using all original-image MINDTCT detections
+instead of the consensus-filtered pseudo-target set.
 
 ```bash
 python -m cgmr train-fvc \
@@ -524,23 +554,28 @@ python -m cgmr train-fvc \
   --workers 4
 ```
 
-Both arms retain consensus-based **source eligibility and crop fallback**
-for the controlled experiment. The difference is the target set: consensus
-points versus all clean MINDTCT points. Both supervise the full valid grid;
+Both models retain the same consensus-based **source eligibility and crop fallback**
+for the controlled experiment. The difference is the target set:
+cross-impression-confirmed MINDTCT points for **CGMR with consensus**, versus
+all original-image MINDTCT points for **CGMR without consensus**.
+Using the two models under these matched conditions clarifies the contribution
+of consensus filtering, without changing the architecture or matcher.
+Both supervise the full valid grid;
 only padding is excluded. Non-center cells are Gaussian-weighted
 pseudo-negatives, not expert-annotated negatives.
 
 Fixed protocol: widths 80/160/304/608, **10,004,005 parameters**, seed 20261110,
 50 epochs, batch 8, **16,700 updates**, AdamW learning rate 0.0002, weight decay
 0.0001 and gradient clipping 5. Degradation family/pixels are fixed per source;
-deterministic 192x192 crops change by epoch. Training uses original-image
-cross-impression registration and confirmation by at least two supporting
-impressions.
+deterministic 192x192 crops change by epoch. For the with-consensus model,
+target construction uses original-image cross-impression registration and
+confirmation by at least two supporting impressions. The without-consensus
+model uses all original-image MINDTCT detections as its positive targets.
 
 Each arm selects its own minimum loss checkpoint on the **same 413 supported
 validation cases**. Detection confidence is then selected from 0.1 through
 0.9 plus 1.0, by mean validation recognition FRR at FAR 0.1%; ties prefer the
-higher confidence. No test result selects either setting. The released C
+higher confidence. No test result selects either setting. The released with-consensus
 checkpoint is epoch 36, validation loss 1.1973450861456318, confidence 0.2.
 
 Training outputs `selected.pt`, resumable `last.pt`, per-epoch JSON,
@@ -549,7 +584,7 @@ Training outputs `selected.pt`, resumable `last.pt`, per-epoch JSON,
 Only load locally generated resume checkpoints; do not replace `last.pt`
 with an untrusted pickle file.
 
-To evaluate a newly trained consensus checkpoint without replacing any tracked
+To evaluate a newly trained with-consensus checkpoint without replacing any tracked
 model:
 
 ```bash
@@ -563,7 +598,7 @@ python -m cgmr evaluate-fvc \
   --workers 4 --device cuda
 ```
 
-For a retrained reference checkpoint, use its training root and add
+For a retrained without-consensus checkpoint (`--arm reference`), use its training root and add
 `--include-reference`. The CLI validates the model and its training/validation
 selection receipts, then uses its own selected confidence.
 This is a newly trained run; retain its actual hash/results rather than
@@ -581,7 +616,8 @@ python -m cgmr verify-results \
 ```
 
 Either argument can be supplied alone. This validates completion receipts and
-compares FVC per-condition/group means, the available D-C ablation intervals,
+compares FVC per-condition/group means, the available without-consensus minus
+with-consensus ablation intervals,
 and SD302b FRR/rank-1/FRR intervals. The tolerance is **0.0051 percentage points**
 to accommodate the paper tables' two-decimal rounding. A mismatch exits nonzero
 with the actual and reference value; it is not silently accepted.
